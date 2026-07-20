@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  agent
+  admin
+  customer
+}
+
+enum TicketPriority {
+  low
+  medium
+  high
+  critical
+}
+
+enum TicketStatus {
+  open
+  in_progress
+  resolved
+  closed
+  cancelled
+}
+
+model User {
+  id    Int      @id @default(autoincrement())
+  name  String
+  email String   @unique
+  role  UserRole
+
+  ticketsCreated  Ticket[]  @relation("TicketCreator")
+  ticketsAssigned Ticket[]  @relation("TicketAssignee")
+  comments        Comment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role])
+}
+
+model Ticket {
+  id          Int            @id @default(autoincrement())
+  title       String
+  description String
+  priority    TicketPriority
+  status      TicketStatus   @default(open)
+
+  assignedToId Int?
+  assignedTo   User? @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  createdById Int
+  createdBy   User @relation("TicketCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  comments Comment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([priority])
+  @@index([createdAt])
+  @@index([assignedToId])
+  @@index([createdById])
+}
+
+model Comment {
+  id      Int    @id @default(autoincrement())
+  message String
+
+  ticketId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  createdById Int
+  createdBy   User @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([ticketId])
+  @@index([createdById])
+  @@index([createdAt])
+}
