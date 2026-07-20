@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { ticketService } from '../services/ticket.service.js';
-import type { CreateTicketBody, UpdateTicketBody, ChangeStatusBody } from '../validators/ticket.schemas.js';
+import type { CreateTicketBody, UpdateTicketBody, ChangeStatusBody, AssignTicketBody } from '../validators/ticket.schemas.js';
 
 export async function listTickets(_req: Request, res: Response): Promise<void> {
   const query = res.locals.validated.query!;
@@ -43,5 +43,15 @@ export async function changeTicketStatus(
   const { id } = res.locals.validated.params!;
   const body = res.locals.validated.body as ChangeStatusBody;
   const ticket = await ticketService.changeStatus(id, body);
+  res.status(200).json({ data: ticket });
+}
+
+export async function assignTicket(
+  _req: Request,
+  res: Response,
+): Promise<void> {
+  const { id } = res.locals.validated.params!;
+  const body = res.locals.validated.body as AssignTicketBody;
+  const ticket = await ticketService.assign(id, body);
   res.status(200).json({ data: ticket });
 }

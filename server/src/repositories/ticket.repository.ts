@@ -121,4 +121,12 @@ export const ticketRepository = {
       include: ticketInclude,
     });
   },
+
+  updateAssignee(id: number, assignedToId: number | null) {
+    return prisma.ticket.update({
+      where: { id },
+      data: { assignedToId },
+      include: ticketInclude,
+    });
+  },
 };

@@ -68,3 +68,11 @@ export const changeStatusBodySchema = z
   .strict();
 
 export type ChangeStatusBody = z.infer<typeof changeStatusBodySchema>;
+
+export const assignTicketBodySchema = z
+  .object({
+    assignedTo: z.number().int().positive().nullable(),
+  })
+  .strict();
+
+export type AssignTicketBody = z.infer<typeof assignTicketBodySchema>;

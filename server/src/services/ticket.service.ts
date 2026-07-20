@@ -17,6 +17,7 @@ import type {
   CreateTicketBody,
   ListTicketsQuery,
   UpdateTicketBody,
+  AssignTicketBody,
 } from '../validators/ticket.schemas.js';
 
 async function assertUserExists(
@@ -111,6 +112,23 @@ export const ticketService = {
     }
 
     const ticket = await ticketRepository.updateStatus(id, body.status);
+    return toTicketWithDescription(ticket);
+  },
+
+  async assign(
+    id: number,
+    body: AssignTicketBody,
+  ): Promise<TicketWithDescriptionDto> {
+    const existing = await ticketRepository.findById(id);
+    if (!existing) {
+      throw new AppError('Ticket not found', 404, ErrorCode.TICKET_NOT_FOUND);
+    }
+
+    if (body.assignedTo != null) {
+      await assertUserExists(body.assignedTo, 'assignedTo');
+    }
+
+    const ticket = await ticketRepository.updateAssignee(id, body.assignedTo);
     return toTicketWithDescription(ticket);
   },
 };
