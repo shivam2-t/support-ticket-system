@@ -8,6 +8,9 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
+    "test": "dotenv -e ../.env -- vitest run",
+    "test:status": "dotenv -e ../.env -- vitest run tests/integration/statusTransitions.integration.test.ts",
+    "test:watch": "dotenv -e ../.env -- vitest",
     "db:generate": "dotenv -e ../.env -- prisma generate",
     "db:migrate": "dotenv -e ../.env -- prisma migrate dev",
     "db:push": "dotenv -e ../.env -- prisma db push",
@@ -30,7 +33,10 @@
     "@types/node": "^22.15.21",
     "prisma": "^6.9.0",
     "dotenv-cli": "^8.0.0",
+    "supertest": "^7.1.1",
+    "@types/supertest": "^6.0.3",
     "tsx": "^4.19.4",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1"
   }
 }
