@@ -107,9 +107,21 @@ export const ticketRepository = {
       priority: TicketPriority;
     }>,
   ) {
+    const updateData: Prisma.TicketUpdateInput = {};
+
+    if (data.title !== undefined) {
+      updateData.title = data.title;
+    }
+    if (data.description !== undefined) {
+      updateData.description = data.description;
+    }
+    if (data.priority !== undefined) {
+      updateData.priority = data.priority;
+    }
+
     return prisma.ticket.update({
       where: { id },
-      data,
+      data: updateData,
       include: ticketInclude,
     });
   },

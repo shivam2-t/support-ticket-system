@@ -26,7 +26,12 @@ export function canTransition(
     return false;
   }
 
-  return ALLOWED_STATUS_TRANSITIONS[from].includes(to);
+  const allowed = ALLOWED_STATUS_TRANSITIONS[from];
+  if (!allowed) {
+    return false;
+  }
+
+  return allowed.includes(to);
 }
 
 export function getValidNextStatuses(from: TicketStatus): TicketStatus[] {
