@@ -273,55 +273,49 @@ Invalid transitions return **409** with code `INVALID_STATUS_TRANSITION` and `de
 ## Repository Structure
 
 ```
-support-ticket-system/
-├── .env.example              # Server + shared env template
-├── client/                   # React SPA
-│   ├── .env.example
-│   ├── package.json
-│   └── src/
-│       ├── api/              # Axios client and API functions
-│       ├── components/       # Layout, tickets, shared UI
-│       ├── hooks/            # useCurrentUser, useDebouncedValue, useUsers
-│       ├── lib/              # Formatting, forms, statusTransitions
-│       ├── pages/            # List, detail, create (placeholder), 404
-│       ├── routes/           # React Router config
-│       └── types/            # Shared TypeScript types
-├── server/                   # Express API
-│   ├── package.json
-│   ├── prisma/
-│   │   ├── schema.prisma
-│   │   ├── seed.ts
-│   │   └── migrations/
-│   ├── src/
-│   │   ├── config/           # Environment validation
-│   │   ├── controllers/
-│   │   ├── lib/              # Prisma, errors, statusTransitions
-│   │   ├── mappers/
-│   │   ├── middleware/
-│   │   ├── repositories/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── types/
-│   │   └── validators/
-│   └── tests/
-│       ├── integration/
-│       └── unit/
-├── database/                 # Supplementary DB documentation
-└── docs/                     # (optional) screenshots — see below
+├── README.md
+├── candidate-info.md
+├── tool-workflow.md
+├── requirements-analysis.md
+├── acceptance-criteria.md
+├── implementation-plan.md
+├── design-notes.md
+├── api-contract.md
+├── data-model.md
+├── ui-flow.md
+├── test-strategy.md
+├── test-results.md
+├── debugging-notes.md
+├── code-review-notes.md
+├── review-fixes.md
+├── pr-description.md
+├── reflection.md
+├── final-ai-usage-summary.md
+│
+├── client/                   # React SPA (Vite)
+├── server/                   # Express API, Prisma schema, migrations, seed, tests
+├── tests/                    # Reserved for cross-cutting / E2E tests
+├── database/
+│   ├── schema-or-migrations/ # Reference; live schema in server/prisma/
+│   ├── seed-data/
+│   └── setup-notes.md
+│
+├── ai-prompts/
+│   ├── planning.md
+│   ├── design.md
+│   ├── implementation.md
+│   ├── testing.md
+│   ├── debugging.md
+│   ├── code-review.md
+│   └── documentation.md
+│
+└── tool-specific/
+    └── cursor-workflow/
+        ├── project-context.md
+        ├── spec.md
+        ├── tasks.md
+        ├── acceptance-criteria.md
+        └── cursor-rules-or-instructions.md
 ```
 
-Planning and design notes (`requirements-analysis.md`, `api-contract.md`, `ui-flow.md`, etc.) live at the repository root for reference; they are not required to run the app.
-
-## Screenshots
-
-Add captures under `docs/screenshots/` when available.
-
-| Screenshot | Path |
-|------------|------|
-| Ticket list with search and filters | `docs/screenshots/ticket-list.png` |
-| Ticket detail — overview | `docs/screenshots/ticket-detail.png` |
-| Ticket detail — edit and status actions | `docs/screenshots/ticket-detail-actions.png` |
-| Ticket detail — comments | `docs/screenshots/ticket-comments.png` |
-| Current user selector | `docs/screenshots/current-user-select.png` |
-
-<!-- Replace placeholder paths with actual images after capturing the running app. -->
+**Runtime code:** `client/` and `server/`. **Schema and migrations:** `server/prisma/`. **Backend tests:** `server/tests/`.

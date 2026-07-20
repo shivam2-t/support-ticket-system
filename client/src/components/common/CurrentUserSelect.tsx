@@ -7,16 +7,18 @@ interface CurrentUserSelectProps {
 }
 
 export function CurrentUserSelect({ value, onChange }: CurrentUserSelectProps) {
-  const { users, loading } = useUsers();
+  const { users, loading, error } = useUsers();
 
   return (
     <Select
       allowClear
-      placeholder="Select current user"
+      placeholder={error ? 'Failed to load users' : 'Select current user'}
+      status={error ? 'error' : undefined}
       value={value ?? undefined}
       onChange={(nextValue) => onChange(nextValue ?? null)}
       loading={loading}
-      style={{ minWidth: 200 }}
+      disabled={Boolean(error)}
+      style={{ minWidth: 200, flexShrink: 0 }}
       aria-label="Current user"
       options={users.map((user) => ({
         value: user.id,

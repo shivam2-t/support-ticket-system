@@ -6,12 +6,15 @@ import {
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import type { MenuProps } from 'antd';
 import { CurrentUserSelect } from '@/components/common/CurrentUserSelect';
-import { useCurrentUser } from '@/hooks/useCurrentUser';
+import {
+  CurrentUserProvider,
+  useCurrentUser,
+} from '@/hooks/useCurrentUser';
 const { Header, Content, Footer } = Layout;
 const { Text } = Typography;
 const { useBreakpoint } = Grid;
 
-export function AppLayout() {
+function AppLayoutContent() {
   const location = useLocation();
   const navigate = useNavigate();
   const screens = useBreakpoint();
@@ -89,5 +92,13 @@ export function AppLayout() {
         Support Ticket Management System
       </Footer>
     </Layout>
+  );
+}
+
+export function AppLayout() {
+  return (
+    <CurrentUserProvider>
+      <AppLayoutContent />
+    </CurrentUserProvider>
   );
 }
