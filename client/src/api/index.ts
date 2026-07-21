@@ -4,6 +4,7 @@ export {
   assignTicket,
   changeTicketStatus,
   createComment,
+  createTicket,
   getTicket,
   listTickets,
   updateTicket,

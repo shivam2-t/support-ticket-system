@@ -4,6 +4,7 @@ import type {
   ChangeTicketStatusPayload,
   Comment,
   CreateCommentPayload,
+  CreateTicketPayload,
   ListTicketsParams,
   PaginatedTicketsResponse,
   TicketDetail,
@@ -18,6 +19,16 @@ export async function listTickets(
   const response = await apiClient.get<PaginatedTicketsResponse>('/tickets', {
     params,
   });
+  return response.data;
+}
+
+export async function createTicket(
+  payload: CreateTicketPayload,
+): Promise<ApiResponse<TicketWithDescription>> {
+  const response = await apiClient.post<ApiResponse<TicketWithDescription>>(
+    '/tickets',
+    payload,
+  );
   return response.data;
 }
 
